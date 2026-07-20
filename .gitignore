@@ -1,0 +1,15 @@
+# Never commit keys or secrets
+*.pem
+*.key
+nessus-scan
+nessus-scan.pub
+id_*
+!*.pub.example
+secrets*
+*.env
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
