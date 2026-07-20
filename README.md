@@ -126,6 +126,8 @@ Then in Nessus: **scan settings → Credentials → Windows** → enter `svc_nes
 
 ### Linux targets — [`create-nessus-linux-account.sh`](scripts/create-nessus-linux-account.sh)
 
+> **RHEL / CentOS Stream / Rocky / AlmaLinux / Fedora?** Use [`create-nessus-rhel-account.sh`](scripts/create-nessus-rhel-account.sh) instead — same setup steps, but it also fixes the SELinux context on `~/.ssh` (the most common cause of silent key-auth failure on RHEL) and warns if firewalld isn't allowing SSH.
+
 **First**, generate an SSH key pair for scanning (on any machine):
 
 ```bash
@@ -152,6 +154,7 @@ Then in Nessus: **scan settings → Credentials → SSH** → auth method **publ
 | Plugins stuck compiling | Give it more time (up to an hour) and make sure the container has ≥4 GB RAM. |
 | Windows credentialed scan fails | Confirm the script ran as Administrator, target and scanner can reach each other on TCP 445, and you're using the correct password. |
 | Linux credentialed scan fails | Confirm you replaced the placeholder public key, the scanner IP in the script matches the Nessus container's actual IP, and test with `ssh -i nessus-scan svc_nessus@<target>` from the container. |
+| Key auth fails on RHEL-family targets | Almost always SELinux context — run the RHEL script (it runs `restorecon` for you), or manually: `restorecon -RF /home/svc_nessus/.ssh`. |
 | Scan finds almost nothing | You're probably running uncredentialed — add credentials (Step 5). |
 
 ## Security Notes
